@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Dashboard from "./pages/Dashboard";
@@ -6,10 +6,15 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import AddHabit from "./pages/AddHabit";
 import EditHabit from "./pages/EditHabit";
-import { seedHabits } from "./services/api";
+import { getHabits } from "./services/api";
 
 export default function App() {
-  const [habits, setHabits] = useState(seedHabits);
+  const [habits, setHabits] = useState([]);
+  
+  useEffect(() => {
+  getHabits().then(data => setHabits(data));
+}, []);
+
 
   const toggle = (id, key) =>
     setHabits((hs) =>
